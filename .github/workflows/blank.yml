@@ -20,8 +20,9 @@ jobs:
           cp *.mp3 app/assets/audios/
       - run: flutter pub add audioplayers
         working-directory: app
-      - name: Registrar os áudios
-        run: sed -i 's#^  uses-material-design: true#  uses-material-design: true\n  assets:\n    - assets/audios/#' app/pubspec.yaml
+      - name: Registrar os audios
+        run: |
+          sed -i 's#^  uses-material-design: true#  uses-material-design: true\n  assets:\n    - assets/audios/#' app/pubspec.yaml
       - run: flutter build apk --release
         working-directory: app
       - uses: actions/upload-artifact@v4
