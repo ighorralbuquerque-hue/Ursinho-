@@ -18,18 +18,18 @@ jobs:
           rm app/test/widget_test.dart
           mkdir -p app/assets/audios
           cp *.mp3 app/assets/audios/
-          cp icon.png app/assets/icon.png
-      - run: |
-          flutter pub add audioplayers
-          flutter pub add --dev flutter_launcher_icons
+      - run: flutter pub add audioplayers
         working-directory: app
-      - name: Registrar audios e icone
+      - name: Registrar audios, icone e nome
         run: |
           sed -i 's#^  uses-material-design: true#  uses-material-design: true\n  assets:\n    - assets/audios/#' pubspec.yaml
-                    printf 'flutter_icons:\n  android: true\n  ios: false\n  image_path: "assets/icon.png"\n' > flutter_launcher_icons.yaml
           sed -i 's#android:label="[^"]*"#android:label="Ursinho da Larianna"#' android/app/src/main/AndroidManifest.xml
-        working-directory: app
-      - run: dart run flutter_launcher_icons:main
+          IM=$(command -v magick || command -v convert)
+          for par in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${par%%:*}; s=${par##*:}
+            mkdir -p android/app/src/main/res/mipmap-$d
+            $IM ../icon.png -resize ${s}x${s} android/app/src/main/res/mipmap-$d/ic_launcher.png
+          done
         working-directory: app
       - run: flutter build apk --release
         working-directory: app
