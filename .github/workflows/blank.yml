@@ -21,7 +21,7 @@ jobs:
       - run: flutter pub add audioplayers
         working-directory: app
       - name: Registrar audios, icone e nome
-        run: |
+        run:      sudo apt-get update && sudo apt-get install -y imagemagick
           sed -i 's#^  uses-material-design: true#  uses-material-design: true\n  assets:\n    - assets/audios/#' pubspec.yaml
           sed -i 's#android:label="[^"]*"#android:label="Ursinho da Larianna"#' android/app/src/main/AndroidManifest.xml
           IM=$(command -v magick || command -v convert)
