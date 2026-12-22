@@ -26,7 +26,7 @@ jobs:
       - name: Registrar audios e icone
         run: |
           sed -i 's#^  uses-material-design: true#  uses-material-design: true\n  assets:\n    - assets/audios/#' pubspec.yaml
-          printf 'flutter_launcher_icons:\n  android: true\n  ios: false\n  image_path: "assets/icon.png"\n' > flutter_launcher_icons.yaml
+                    printf 'flutter_icons:\n  android: true\n  ios: false\n  image_path: "assets/icon.png"\n' > flutter_launcher_icons.yaml
           sed -i 's#android:label="[^"]*"#android:label="Ursinho da Larianna"#' android/app/src/main/AndroidManifest.xml
         working-directory: app
       - run: dart run flutter_launcher_icons:main
