@@ -50,6 +50,16 @@ const audios = {
   'Dança comigo, Tetê!': 17,
   'Também tô com saudade. Manda um oi pro Igor!': 18,
   'Boa noite… sonha comigo. Zzz': 19,
+      'Hmm? Acordei! Bom te ver, Tetê!': 20,
+  'Cadê a Tetê? Não tô vendo ninguém...': 21,
+  'Achei! Te vi, Tetê!': 22,
+  'Wheee! Olha eu rodando!': 23,
+  'Fecha os olhos e faz um pedido, Tetê. Eu já fiz o meu: ficar com você.': 24,
+  'Pega os corações, Tetê! Você tem 15 segundos!': 25,
+  'Tcharam! Um vale-abraço de urso, válido pra sempre!': 26,
+  'Um vale-cafuné sem data de validade, só pra Tetê.': 27,
+  'Um vale-sorvete! É só avisar o Igor.': 28,
+  'Um vale-filme debaixo do cobertor. Eu levo a pipoca!': 29,
 };
 
 void main() => runApp(const MaterialApp(
